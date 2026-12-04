@@ -1,5 +1,5 @@
 const SideBar = document.getElementById("SideBar");
-SideBar.innerHTML = '<a href="https://computer-nazo.github.io/nazo/sadako/homepage/index.html">ホームページ</a><br><a href="https://computer-nazo.github.io/nazo/sadako/homepage/login/index.html">ログイン</a><br><h3>ゲーム内操作</h3><a href="https://computer-nazo.github.io/nazo/sadako/homepage/win95.html">windows95のuiで遊ぶ（試験的機能）</a><br><a style="color: yellow; background: linear-gradient(gray, black); margin: 3px; border-radius: 2px;" href="https://computer-nazo.github.io/honyarald/index.html">&copyホニャラルド</a>';
+SideBar.innerHTML = '<a href="https://computer-nazo.github.io/nazo/sadako/homepage/index.html">ホームページ</a><br><a href="https://computer-nazo.github.io/nazo/sadako/homepage/login/index.html">ログイン</a><br><h3>ゲーム内操作</h3><a href="https://computer-nazo.github.io/nazo/sadako/homepage/win95.html">windows95のuiで遊ぶ（試験的機能）</a><br><a style="color: yellow; background: linear-gradient(gray, black); margin: 3px; padding: 3px; border-radius: 10px;" href="https://computer-nazo.github.io/honyarald/index.html">&copyホニャラルド</a>';
 
 function Search() {
   const SearchBox = document.getElementById("SearchBox").value;
