@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>株式会社ホニャラルド・グローバル・ソリューションズ | 世界を、なんとかする。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;400;700;900&family=Noto+Sans+JP:wght@100;300;400;700&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:   #060e1d;
+  --navy2:  #0a1628;
+  --gold:   #c9a84c;
+  --gold2:  #e8d5a3;
+  --gold3:  #f5edd8;
+  --cream:  #faf8f4;
+  --muted:  #8a9ab0;
+  --white:  #ffffff;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top,0px);
+  padding-bottom: env(safe-area-inset-bottom,0px);
+  scroll-padding-top: env(safe-area-inset-top,0px);
+}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;}
+
+/* ─── LOADING SCREEN ─── */
+#loading{position:fixed;inset:0;z-index:9999;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:opacity .6s .2s;}
+#loading.done{opacity:0;pointer-events:none;}
+.loading-logo{font-family:'Noto Serif JP',serif;font-size:1.1rem;color:var(--gold);letter-spacing:.12em;}
+.loading-bar-wrap{width:240px;height:1px;background:rgba(201,168,76,.2);}
+.loading-bar{height:100%;background:var(--gold);width:0;transition:width 1.8s cubic-bezier(.4,0,.2,1);}
+.loading-pct{font-size:.65rem;color:var(--muted);letter-spacing:.15em;}
+
+/* ─── CANVAS PARTICLES ─── */
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* ─── HEADER ─── */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 64px;height:80px;
+  background:rgba(6,14,29,.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(201,168,76,.18);
+  transition:height .3s,background .3s;
+}
+header.scrolled{height:64px;background:rgba(6,14,29,.98);}
+.logo-wrap{display:flex;flex-direction:column;gap:3px;}
+.logo-en{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:300;color:var(--gold);letter-spacing:.12em;}
+.logo-jp{font-size:.6rem;font-weight:100;color:rgba(201,168,76,.55);letter-spacing:.18em;}
+nav{display:flex;align-items:center;gap:36px;}
+nav a{font-size:.75rem;font-weight:300;color:rgba(255,255,255,.6);text-decoration:none;letter-spacing:.06em;position:relative;padding-bottom:2px;transition:color .2s;}
+nav a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s;}
+nav a:hover{color:var(--gold);}
+nav a:hover::after{transform:scaleX(1);}
+.nav-btn{background:transparent;border:1px solid rgba(201,168,76,.5);color:var(--gold);padding:9px 24px;font-size:.72rem;letter-spacing:.1em;cursor:pointer;font-family:inherit;transition:background .2s,color .2s;}
+.nav-btn:hover{background:var(--gold);color:var(--navy);}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:120px 40px 100px;overflow:hidden;
+}
+.hero-bg-rings{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(201,168,76,.07);}
+.ring-1{width:600px;height:600px;animation:ringPulse 6s ease-in-out infinite;}
+.ring-2{width:900px;height:900px;animation:ringPulse 6s ease-in-out 1s infinite;}
+.ring-3{width:1200px;height:1200px;animation:ringPulse 6s ease-in-out 2s infinite;}
+@keyframes ringPulse{0%,100%{opacity:.4;transform:scale(1);}50%{opacity:.15;transform:scale(1.03);}}
+
+.hero-tag{
+  display:inline-block;border:1px solid rgba(201,168,76,.4);
+  font-size:.65rem;letter-spacing:.25em;color:var(--gold);
+  padding:6px 20px;margin-bottom:40px;
+  opacity:0;animation:fadeUp .8s .4s forwards;
+}
+.hero h1{
+  font-family:'Noto Serif JP',serif;
+  font-size:clamp(2.8rem,6vw,6rem);
+  font-weight:900;line-height:1.15;
+  letter-spacing:-.02em;
+  margin-bottom:12px;
+  opacity:0;animation:fadeUp .9s .6s forwards;
+}
+.hero h1 .accent{
+  display:block;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 50%,var(--gold) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  background-size:200%;animation:shimmer 4s linear infinite;
+}
+@keyframes shimmer{0%{background-position:0% 50%;}100%{background-position:200% 50%;}}
+.hero-en{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(1rem,2vw,1.5rem);font-weight:300;
+  color:rgba(255,255,255,.25);letter-spacing:.08em;
+  margin-bottom:36px;
+  opacity:0;animation:fadeUp .9s .8s forwards;
+}
+.hero-sub{
+  font-size:.9rem;font-weight:100;color:rgba(255,255,255,.45);
+  max-width:520px;line-height:2.2;margin-bottom:56px;
+  opacity:0;animation:fadeUp .9s 1s forwards;
+}
+.hero-buttons{
+  display:flex;gap:16px;flex-wrap:wrap;justify-content:center;
+  opacity:0;animation:fadeUp .9s 1.2s forwards;
+}
+.btn-gold{background:var(--gold);color:var(--navy);padding:18px 52px;font-weight:700;font-size:.8rem;letter-spacing:.1em;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:opacity .2s;}
+.btn-gold:hover{opacity:.85;}
+.btn-outline{border:1px solid rgba(201,168,76,.4);color:rgba(255,255,255,.7);padding:18px 52px;font-size:.8rem;letter-spacing:.06em;text-decoration:none;display:inline-block;background:transparent;transition:border-color .2s,color .2s;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+
+.scroll-hint{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  color:rgba(255,255,255,.2);font-size:.6rem;letter-spacing:.2em;
+  opacity:0;animation:fadeUp .8s 1.6s forwards;
+}
+.scroll-mouse{width:22px;height:34px;border:1px solid rgba(255,255,255,.2);border-radius:11px;position:relative;}
+.scroll-dot{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:3px;height:6px;background:var(--gold);border-radius:2px;animation:scrollDot 2s ease-in-out infinite;}
+@keyframes scrollDot{0%,100%{transform:translateX(-50%) translateY(0);opacity:1;}80%{transform:translateX(-50%) translateY(12px);opacity:0;}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+/* ─── TICKER ─── */
+.ticker{
+  position:relative;z-index:1;
+  background:var(--gold);overflow:hidden;padding:14px 0;
+  white-space:nowrap;
+}
+.ticker-track{display:inline-flex;gap:0;animation:ticker 28s linear infinite;}
+.ticker-item{font-size:.7rem;font-weight:700;letter-spacing:.15em;color:var(--navy);padding:0 48px;}
+.ticker-sep{color:rgba(10,22,40,.35);}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ─── NUMBERS ─── */
+.numbers-section{
+  position:relative;z-index:1;
+  background:rgba(255,255,255,.03);border-top:1px solid rgba(201,168,76,.12);
+  border-bottom:1px solid rgba(201,168,76,.12);
+  padding:80px 60px;display:flex;justify-content:center;gap:0;flex-wrap:wrap;
+}
+.num-item{text-align:center;padding:24px 72px;border-right:1px solid rgba(201,168,76,.12);}
+.num-item:last-child{border-right:none;}
+.num-val{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:600;color:var(--gold);line-height:1;display:block;}
+.num-unit{font-size:1.6rem;}
+.num-label{font-size:.68rem;font-weight:100;color:var(--muted);letter-spacing:.1em;margin-top:10px;display:block;}
+.num-note{font-size:.55rem;color:rgba(255,255,255,.18);margin-top:4px;display:block;}
+
+/* ─── GENERIC SECTION ─── */
+.section-wrap{position:relative;z-index:1;padding:120px 60px;max-width:1200px;margin:0 auto;}
+.section-label{font-size:.62rem;letter-spacing:.3em;color:var(--gold);margin-bottom:20px;font-weight:300;display:block;}
+.section-h2{font-family:'Noto Serif JP',serif;font-size:clamp(1.8rem,3.5vw,3rem);font-weight:700;line-height:1.3;margin-bottom:24px;}
+.section-lead{font-size:.88rem;font-weight:100;color:rgba(255,255,255,.45);max-width:500px;line-height:2.2;margin-bottom:64px;}
+.gold-rule{width:40px;height:2px;background:var(--gold);margin-bottom:28px;}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .8s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ─── PHILOSOPHY ─── */
+.philosophy-bg{background:linear-gradient(160deg,#060e1d 60%,#0d1f38);}
+.phil-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.phil-quote{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(1.6rem,3vw,2.8rem);font-weight:300;
+  color:rgba(255,255,255,.85);line-height:1.5;position:relative;
+  padding-left:28px;border-left:2px solid var(--gold);
+}
+.phil-body{font-size:.85rem;font-weight:100;color:rgba(255,255,255,.45);line-height:2.4;}
+.phil-body p{margin-bottom:1.4em;}
+.phil-ceo{margin-top:32px;display:flex;align-items:center;gap:16px;}
+.ceo-avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,rgba(201,168,76,.2),rgba(201,168,76,.05));border:1px solid rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;font-family:'Noto Serif JP',serif;color:var(--gold);font-size:1.2rem;}
+.ceo-info{font-size:.72rem;color:rgba(255,255,255,.4);}
+.ceo-name{font-size:.85rem;color:var(--gold2);font-weight:700;display:block;margin-bottom:3px;}
+
+/* ─── SERVICES ─── */
+.services-bg{background:#070f1f;}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,168,76,.08);}
+.svc-card{
+  background:#070f1f;padding:52px 44px;position:relative;overflow:hidden;
+  transition:background .3s;cursor:default;
+}
+.svc-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,168,76,.05),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.svc-card:hover::before{opacity:1;}
+.svc-card:hover{background:#0a1628;}
+.svc-num{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:300;color:rgba(201,168,76,.08);line-height:1;margin-bottom:28px;}
+.svc-icon{font-size:1.8rem;margin-bottom:20px;display:block;}
+.svc-title{font-family:'Noto Serif JP',serif;font-size:1rem;font-weight:700;margin-bottom:16px;color:var(--gold2);}
+.svc-desc{font-size:.78rem;font-weight:100;color:rgba(255,255,255,.38);line-height:2.2;}
+.svc-more{display:inline-block;margin-top:28px;font-size:.68rem;color:var(--gold);letter-spacing:.1em;border-bottom:1px solid rgba(201,168,76,.3);padding-bottom:2px;text-decoration:none;}
+
+/* ─── GLOBE SECTION ─── */
+.globe-section{background:var(--navy);overflow:hidden;}
+.globe-wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;max-width:1400px;margin:0 auto;}
+.globe-visual{position:relative;height:600px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.globe-svg-wrap{position:relative;}
+.globe-label-list{position:absolute;inset:0;pointer-events:none;}
+.globe-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px rgba(201,168,76,.8);}
+.globe-dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(201,168,76,.4);animation:dotPulse 2s ease-out infinite;}
+@keyframes dotPulse{0%{transform:scale(1);opacity:.8;}100%{transform:scale(2.5);opacity:0;}}
+.globe-city{position:absolute;font-size:.62rem;color:var(--gold2);white-space:nowrap;letter-spacing:.06em;}
+.globe-text{padding:80px 72px;}
+
+/* ─── TIMELINE ─── */
+.timeline{position:relative;padding-left:28px;}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--gold),rgba(201,168,76,.1));}
+.tl-item{position:relative;padding-left:32px;padding-bottom:48px;}
+.tl-item::before{content:'';position:absolute;left:-4px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(201,168,76,.5);}
+.tl-year{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--gold);display:block;margin-bottom:4px;}
+.tl-event{font-size:.82rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.8;}
+
+/* ─── AWARDS ─── */
+.awards-bg{background:linear-gradient(180deg,#070f1f 0%,#0a1628 100%);}
+.awards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.award-card{
+  border:1px solid rgba(201,168,76,.15);padding:36px 28px;text-align:center;
+  position:relative;transition:border-color .3s,transform .3s;
+}
+.award-card:hover{border-color:rgba(201,168,76,.5);transform:translateY(-4px);}
+.award-icon{font-size:2.4rem;margin-bottom:16px;display:block;}
+.award-name{font-size:.8rem;font-weight:700;color:var(--gold2);margin-bottom:8px;line-height:1.5;}
+.award-body{font-size:.68rem;color:rgba(255,255,255,.3);line-height:1.8;}
+.award-year{position:absolute;top:12px;right:14px;font-family:'Cormorant Garamond',serif;font-size:.85rem;color:rgba(201,168,76,.4);}
+
+/* ─── TESTIMONIALS ─── */
+.test-bg{background:#060e1d;overflow:hidden;}
+.test-scroll{display:flex;gap:24px;overflow-x:auto;padding:0 60px 24px;scrollbar-width:none;}
+.test-scroll::-webkit-scrollbar{display:none;}
+.test-card{
+  flex-shrink:0;width:380px;
+  border:1px solid rgba(201,168,76,.12);
+  background:rgba(255,255,255,.025);
+  padding:40px 36px;
+}
+.test-stars{color:var(--gold);font-size:.85rem;margin-bottom:20px;}
+.test-text{font-size:.82rem;font-weight:100;color:rgba(255,255,255,.55);line-height:2.2;font-style:italic;margin-bottom:28px;}
+.test-name{font-size:.78rem;font-weight:700;color:var(--gold2);}
+.test-role{font-size:.65rem;color:rgba(255,255,255,.25);margin-top:4px;}
+
+/* ─── MEDIA ─── */
+.media-bg{background:#070f1f;}
+.media-logos{display:flex;align-items:center;justify-content:center;gap:60px;flex-wrap:wrap;padding:60px;}
+.media-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;color:rgba(255,255,255,.18);letter-spacing:.08em;transition:color .2s;}
+.media-logo:hover{color:rgba(255,255,255,.45);}
+
+/* ─── NEWS ─── */
+.news-bg{background:var(--navy);}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.05);}
+.news-card{background:var(--navy);padding:40px 36px;transition:background .2s;cursor:pointer;}
+.news-card:hover{background:#0a1628;}
+.news-date{font-size:.65rem;color:var(--muted);letter-spacing:.08em;display:block;margin-bottom:12px;}
+.news-tag-badge{display:inline-block;border:1px solid rgba(201,168,76,.4);font-size:.6rem;color:var(--gold);padding:3px 10px;letter-spacing:.08em;margin-bottom:16px;}
+.news-title{font-size:.85rem;font-weight:400;color:rgba(255,255,255,.75);line-height:1.8;}
+
+/* ─── CTA ─── */
+.cta-section{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0a1a35 0%,#0d2040 50%,#0a1628 100%);
+  padding:140px 60px;text-align:center;
+}
+.cta-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(201,168,76,.08),transparent);
+}
+.cta-h2{font-family:'Noto Serif JP',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:900;margin-bottom:20px;position:relative;z-index:1;}
+.cta-p{font-size:.88rem;font-weight:100;color:rgba(255,255,255,.45);max-width:460px;margin:0 auto 48px;line-height:2.2;position:relative;z-index:1;}
+.cta-buttons{display:flex;gap:16px;justify-content:center;position:relative;z-index:1;}
+
+/* ─── FOOTER ─── */
+footer{background:#03080f;padding:80px 60px 32px;border-top:1px solid rgba(201,168,76,.1);}
+.footer-top{display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr 1fr;gap:48px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.05);}
+.footer-brand-en{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:var(--gold);letter-spacing:.1em;margin-bottom:6px;}
+.footer-brand-jp{font-size:.62rem;color:rgba(201,168,76,.4);letter-spacing:.12em;margin-bottom:20px;}
+.footer-desc{font-size:.72rem;font-weight:100;color:rgba(255,255,255,.25);line-height:2.2;max-width:220px;}
+.footer-col-h{font-size:.65rem;letter-spacing:.18em;color:rgba(255,255,255,.4);margin-bottom:20px;font-weight:300;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.footer-links a{font-size:.72rem;font-weight:100;color:rgba(255,255,255,.25);text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:var(--gold);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;flex-wrap:wrap;gap:16px;}
+.footer-copy{font-size:.65rem;color:rgba(255,255,255,.18);}
+.footer-badges{display:flex;gap:12px;flex-wrap:wrap;}
+.badge{padding:4px 12px;border:1px solid rgba(255,255,255,.08);font-size:.6rem;color:rgba(255,255,255,.18);letter-spacing:.06em;}
+.footer-sns{display:flex;gap:16px;}
+.sns-icon{width:32px;height:32px;border:1px solid rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;font-size:.75rem;color:rgba(201,168,76,.4);cursor:pointer;transition:border-color .2s,color .2s;}
+.sns-icon:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:960px){
+  header{padding:0 24px;}
+  nav{display:none;}
+  .section-wrap{padding:80px 24px;}
+  .phil-grid,.globe-wrap{grid-template-columns:1fr;}
+  .globe-visual{height:300px;}
+  .services-grid{grid-template-columns:1fr;}
+  .awards-grid{grid-template-columns:1fr 1fr;}
+  .news-grid{grid-template-columns:1fr;}
+  .numbers-section{flex-direction:column;padding:60px 24px;gap:32px;}
+  .num-item{border-right:none;border-bottom:1px solid rgba(201,168,76,.12);padding:0 0 32px;}
+  .num-item:last-child{border-bottom:none;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .test-scroll{padding:0 24px 24px;}
+  .media-logos{gap:32px;}
+  .cta-section{padding:80px 24px;}
+  footer{padding:60px 24px 24px;}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="loading-logo">HONYARALDO GLOBAL SOLUTIONS</div>
+  <div class="loading-bar-wrap"><div class="loading-bar" id="loadBar"></div></div>
+  <div class="loading-pct" id="loadPct">0%</div>
+</div>
+
+<!-- PARTICLES -->
+<canvas id="particles"></canvas>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="logo-wrap">
+    <div class="logo-en">Honyaraldo Global</div>
+    <div class="logo-jp">株式会社ホニャラルド・グローバル・ソリューションズ</div>
+  </div>
+  <nav>
+    <a href="#philosophy">理念</a>
+    <a href="#services">サービス</a>
+    <a href="#global">グローバル</a>
+    <a href="#awards">受賞歴</a>
+    <a href="#news">ニュース</a>
+    <button class="nav-btn">お問い合わせ</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-rings">
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+    <div class="ring ring-3"></div>
+  </div>
+  <div class="hero-tag">EXCELLENCE · INNOVATION · WHATEVER IT TAKES</div>
+  <h1>
+    世界を、<br>
+    <span class="accent">なんとかする。</span>
+  </h1>
+  <p class="hero-en">Transforming the world, somehow, someway.</p>
+  <p class="hero-sub">私たちは、圧倒的な何かと、類いまれなる姿勢で、世界の課題に向き合います。<br>その課題が何であるかは、現在鋭意検討中です。</p>
+  <div class="hero-buttons">
+    <a href="#services" class="btn-gold">私たちのソリューション</a>
+    <a href="#philosophy" class="btn-outline">理念を知る</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+    scroll
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <span class="ticker-item">世界を変える <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">業界No.1（当社調べ） <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">圧倒的シナジー <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">グローバル展開中 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">受賞歴多数 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">何かをお届けします <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">持続可能な何か <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">イノベーション推進中 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">世界を変える <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">業界No.1（当社調べ） <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">圧倒的シナジー <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">グローバル展開中 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">受賞歴多数 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">何かをお届けします <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">持続可能な何か <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">イノベーション推進中 <span class="ticker-sep">◆</span></span>
+  </div>
+</div>
+
+<!-- NUMBERS -->
+<div class="numbers-section">
+  <div class="num-item">
+    <span class="num-val"><span class="count-up" data-target="3">0</span><span class="num-unit">兆円</span></span>
+    <span class="num-label">累計創出価値（推定）</span>
+    <span class="num-note">※ 価値の定義については社内で議論中です</span>
+  </div>
+  <div class="num-item">
+    <span class="num-val"><span class="count-up" data-target="190">0</span><span class="num-unit">カ国</span></span>
+    <span class="num-label">グローバル展開（目標）</span>
+    <span class="num-note">※ 現在の実績については非公開とさせていただきます</span>
+  </div>
+  <div class="num-item">
+    <span class="num-val"><span class="count-up" data-target="99.7">0</span><span class="num-unit">%</span></span>
+    <span class="num-label">顧客満足度</span>
+    <span class="num-note">※ 残り0.3%は「普通」と回答された方です</span>
+  </div>
+  <div class="num-item">
+    <span class="num-val"><span class="count-up" data-target="47">0</span><span class="num-unit">年</span></span>
+    <span class="num-label">業界経験（合算）</span>
+    <span class="num-note">※ 全社員の「なんとなく業界に関わった年数」の合計です</span>
+  </div>
+  <div class="num-item">
+    <span class="num-val">∞</span>
+    <span class="num-label">可能性</span>
+    <span class="num-note">※ 数学的根拠はございません</span>
+  </div>
+</div>
+
+<!-- PHILOSOPHY -->
+<div class="philosophy-bg" id="philosophy">
+<div class="section-wrap">
+  <div class="phil-grid reveal">
+    <div>
+      <div class="gold-rule"></div>
+      <span class="section-label">PHILOSOPHY</span>
+      <p class="phil-quote">「大切なのは、何かを、真剣に、やることである。」</p>
+    </div>
+    <div>
+      <div class="phil-body">
+        <p>株式会社ホニャラルド・グローバル・ソリューションズは、「何かを大切に」という創業の精神を礎に、常に前進し続けてまいりました。</p>
+        <p>私たちが大切にしているのは、スピードでも品質でも価格でもなく、もっと根本的な何かです。その何かを言語化する試みは2018年より開始し、現在も継続中です。完成した暁にはホームページにてご報告いたします。</p>
+        <p>「なぜ御社に依頼するべきなのか」とよく聞かれます。私たちはいつも自信を持ってこう答えます。「それは、ぜひ実際にご体験いただければ、わかります。」</p>
+      </div>
+      <div class="phil-ceo">
+        <div class="ceo-avatar">田</div>
+        <div class="ceo-info">
+          <span class="ceo-name">田中 ナントカ</span>
+          代表取締役社長 兼 CEO 兼 チーフ何かオフィサー
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- SERVICES -->
+<div class="services-bg" id="services">
+<div class="section-wrap">
+  <div class="gold-rule"></div>
+  <span class="section-label">SERVICES</span>
+  <h2 class="section-h2 reveal">私たちができること、<br>たぶんできること。</h2>
+  <p class="section-lead reveal">世界最高水準の技術と、圧倒的な何かを組み合わせ、お客様のビジネスに新しい「何か」をもたらします。</p>
+</div>
+<div class="services-grid">
+  <div class="svc-card reveal">
+    <div class="svc-num">01</div>
+    <span class="svc-icon">🌐</span>
+    <div class="svc-title">ストラテジック・シナジー強化ソリューション</div>
+    <p class="svc-desc">組織横断的なアライメントを最適化し、ホリスティックなバリューチェーンを再構築。コアコンピタンスを中核に据え、クロスファンクショナルな連携を促進することで、パラダイムシフトを実現します。</p>
+    <a href="#" class="svc-more">詳しく見る →</a>
+  </div>
+  <div class="svc-card reveal">
+    <div class="svc-num">02</div>
+    <span class="svc-icon">🚀</span>
+    <div class="svc-title">次世代デジタル・トランスフォーメーション</div>
+    <p class="svc-desc">AI、ブロックチェーン、量子コンピューティング、メタバース、Web3.0を融合させた革新的なDXを推進します。これらの技術を具体的にどう使うかは、プロジェクト開始後に一緒に考えましょう。</p>
+    <a href="#" class="svc-more">詳しく見る →</a>
+  </div>
+  <div class="svc-card reveal">
+    <div class="svc-num">03</div>
+    <span class="svc-icon">🌏</span>
+    <div class="svc-title">グローバル・エクスパンション支援</div>
+    <p class="svc-desc">世界190カ国以上のネットワーク（予定）を活用し、お客様のグローバル展開をサポートします。現地のことはよくわかりませんが、現地パートナーを探すお手伝いはできると思います。</p>
+    <a href="#" class="svc-more">詳しく見る →</a>
+  </div>
+  <div class="svc-card reveal">
+    <div class="svc-num">04</div>
+    <span class="svc-icon">💡</span>
+    <div class="svc-title">イノベーション・エコシステム共創</div>
+    <p class="svc-desc">スタートアップ・大企業・行政・宇宙人を巻き込んだオープンイノベーションで、既成概念の破壊と再構築を繰り返します。何を作るかは、イノベーションしながら決めます。</p>
+    <a href="#" class="svc-more">詳しく見る →</a>
+  </div>
+  <div class="svc-card reveal">
+    <div class="svc-num">05</div>
+    <span class="svc-icon">🌱</span>
+    <div class="svc-title">サステナビリティ・インパクト経営</div>
+    <p class="svc-desc">ESG・SDGs・CSV・CSR・CDP・SBT・RE100……あらゆるアルファベットの組み合わせに対応いたします。地球と社会に何かいいことをしたい気持ちを、形にします（内容は応相談）。</p>
+    <a href="#" class="svc-more">詳しく見る →</a>
+  </div>
+  <div class="svc-card reveal">
+    <div class="svc-num">06</div>
+    <span class="svc-icon">✨</span>
+    <div class="svc-title">その他・なんでもソリューション</div>
+    <p class="svc-desc">上記に当てはまらないお悩みも、ぜひご相談ください。弊社はあらゆる課題に対して「なるほど、難しいですね」と言った後、最善を尽くします。最善が何かは、やってみないとわかりません。</p>
+    <a href="#" class="svc-more">詳しく見る →</a>
+  </div>
+</div>
+</div>
+
+<!-- GLOBAL / TIMELINE -->
+<div class="globe-section" id="global">
+<div class="globe-wrap">
+  <div class="globe-visual">
+    <div class="globe-svg-wrap">
+      <!-- SVG globe -->
+      <svg width="420" height="420" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="globeGrad" cx="38%" cy="35%">
+            <stop offset="0%" stop-color="#1a2f50"/>
+            <stop offset="100%" stop-color="#06111f"/>
+          </radialGradient>
+          <clipPath id="globeClip"><circle cx="210" cy="210" r="200"/></clipPath>
+        </defs>
+        <!-- base -->
+        <circle cx="210" cy="210" r="200" fill="url(#globeGrad)" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+        <!-- latitude lines -->
+        <g clip-path="url(#globeClip)" fill="none" stroke="rgba(201,168,76,0.08)" stroke-width="0.8">
+          <ellipse cx="210" cy="210" rx="200" ry="40"/>
+          <ellipse cx="210" cy="210" rx="200" ry="90"/>
+          <ellipse cx="210" cy="210" rx="200" ry="150"/>
+          <line x1="10" y1="210" x2="410" y2="210"/>
+          <line x1="210" y1="10" x2="210" y2="410"/>
+          <!-- longitude curves approximated -->
+          <ellipse cx="210" cy="210" rx="80" ry="200"/>
+          <ellipse cx="210" cy="210" rx="140" ry="200"/>
+          <ellipse cx="210" cy="210" rx="40" ry="200"/>
+        </g>
+        <!-- glow -->
+        <circle cx="210" cy="210" r="200" fill="none" stroke="rgba(201,168,76,0.18)" stroke-width="1.5"/>
+        <circle cx="210" cy="210" r="196" fill="none" stroke="rgba(201,168,76,0.06)" stroke-width="8"/>
+        <!-- highlight -->
+        <ellipse cx="160" cy="150" rx="60" ry="40" fill="rgba(255,255,255,0.03)"/>
+        <!-- dots: Tokyo, NY, London, Paris, Dubai, Singapore -->
+        <circle cx="318" cy="168" r="5" fill="#c9a84c" filter="url(#glow)"/>
+        <circle cx="88" cy="162" r="5" fill="#c9a84c"/>
+        <circle cx="195" cy="142" r="5" fill="#c9a84c"/>
+        <circle cx="204" cy="148" r="4" fill="#c9a84c"/>
+        <circle cx="265" cy="175" r="4" fill="#c9a84c"/>
+        <circle cx="308" cy="208" r="4" fill="#c9a84c"/>
+        <!-- connection lines -->
+        <g stroke="rgba(201,168,76,0.18)" stroke-width="0.8" fill="none">
+          <path d="M318,168 Q200,120 88,162"/>
+          <path d="M318,168 Q260,140 195,142"/>
+          <path d="M318,168 Q290,190 265,175"/>
+          <path d="M318,168 Q315,188 308,208"/>
+        </g>
+        <defs>
+          <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+      </svg>
+    </div>
+  </div>
+  <div class="globe-text section-wrap">
+    <div class="gold-rule"></div>
+    <span class="section-label">GLOBAL PRESENCE</span>
+    <h2 class="section-h2 reveal">世界中のどこかに、<br>私たちはいます。</h2>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <span class="tl-year">1994</span>
+        <p class="tl-event">田中ナントカにより創業。「何かをする会社」として出発。初年度の売上は「まあまあ」だったと伝えられる。</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">2003</span>
+        <p class="tl-event">海外進出を決意。どの国にするか1年間議論した結果、「とりあえず英語が通じる国」に決定。現地事務所を開設（後に閉鎖）。</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">2011</span>
+        <p class="tl-event">「グローバル戦略」を策定。全47ページのうち42ページが「はじめに」と「おわりに」で構成されていたが、非常に読み応えがあると社内で好評を博した。</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">2019</span>
+        <p class="tl-event">東証への上場を検討。審査の途中で「もう少し準備が必要」と判断し、現在も準備中。</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">2026</span>
+        <p class="tl-event">創業32周年。「次の32年も、何かをし続ける」という力強いビジョンを発表。社内は大きく盛り上がった。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- AWARDS -->
+<div class="awards-bg" id="awards">
+<div class="section-wrap">
+  <div class="gold-rule"></div>
+  <span class="section-label">AWARDS & RECOGNITION</span>
+  <h2 class="section-h2 reveal">私たちが受けた評価</h2>
+  <p class="section-lead reveal">数々の権威ある団体・機関・知人から、様々な形で評価をいただいております。</p>
+  <div class="awards-grid reveal">
+    <div class="award-card">
+      <span class="award-year">2026</span>
+      <span class="award-icon">🏆</span>
+      <div class="award-name">ベスト・ホニャラルド・カンパニー賞</div>
+      <p class="award-body">主催：一般社団法人日本ホニャラルド協会（弊社が設立）</p>
+    </div>
+    <div class="award-card">
+      <span class="award-year">2025</span>
+      <span class="award-icon">🥇</span>
+      <div class="award-name">グローバル・エクセレンス・アワード<br>準グランプリ</div>
+      <p class="award-body">グランプリは別の会社でしたが、準グランプリも大変名誉なことです</p>
+    </div>
+    <div class="award-card">
+      <span class="award-year">2024</span>
+      <span class="award-icon">⭐</span>
+      <div class="award-name">「なんか良さそうな会社」部門<br>第1位</div>
+      <p class="award-body">主催：Google口コミ（社員の家族が投稿）</p>
+    </div>
+    <div class="award-card">
+      <span class="award-year">2023</span>
+      <span class="award-icon">🎖️</span>
+      <div class="award-name">社長誕生日記念<br>自社内最優秀企業賞</div>
+      <p class="award-body">3年連続受賞。選考委員会は社長と経理部長で構成されています</p>
+    </div>
+    <div class="award-card">
+      <span class="award-year">2022</span>
+      <span class="award-icon">🎗️</span>
+      <div class="award-name">ホワイト企業認定<br>（自己申告）</div>
+      <p class="award-body">残業は多いが、みんな好きでやっているとのことで問題なしと判断</p>
+    </div>
+    <div class="award-card">
+      <span class="award-year">2020</span>
+      <span class="award-icon">📜</span>
+      <div class="award-name">ISO 99999取得<br>（規格番号は仮）</div>
+      <p class="award-body">何かの国際規格を取得予定。現在申請書を作成中です（2020年から）</p>
+    </div>
+    <div class="award-card">
+      <span class="award-year">2018</span>
+      <span class="award-icon">🌟</span>
+      <div class="award-name">「めちゃくちゃ良かった」賞</div>
+      <p class="award-body">主催：元取引先の方（現在は連絡が取れておりません）</p>
+    </div>
+    <div class="award-card">
+      <span class="award-year">2001</span>
+      <span class="award-icon">🏅</span>
+      <div class="award-name">社員旅行幹事<br>努力賞</div>
+      <p class="award-body">熱海旅行が大成功。この年から「行事を大切に」が社訓に加わった</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="test-bg">
+<div class="section-wrap" style="padding-bottom:40px;">
+  <div class="gold-rule"></div>
+  <span class="section-label">TESTIMONIALS</span>
+  <h2 class="section-h2 reveal">お客様の声</h2>
+  <p class="section-lead reveal">全国各地の、様々な立場のお客様から、非常にありがたいお言葉をいただいております。</p>
+</div>
+<div class="test-scroll reveal">
+  <div class="test-card">
+    <div class="test-stars">★★★★★</div>
+    <p class="test-text">「導入後、なんとなく良くなった気がします。KPIが何だったかは忘れましたが、体感的に改善されました。ありがとうございました。」</p>
+    <div class="test-name">山田 ○○ 様</div>
+    <div class="test-role">某大手企業 DX推進部長（社名・役職は諸事情により非公開）</div>
+  </div>
+  <div class="test-card">
+    <div class="test-stars">★★★★★</div>
+    <p class="test-text">「他社との違いがよくわかりませんでしたが、担当者の方が自信を持っていたので、安心して丸投げしました。結果的に、何かが届きました。」</p>
+    <div class="test-name">鈴木 △△ 様</div>
+    <div class="test-role">中堅製造業 代表取締役（業種は守秘義務により非公開）</div>
+  </div>
+  <div class="test-card">
+    <div class="test-stars">★★★★☆</div>
+    <p class="test-text">「星4つなのは、5つだと信憑性が低いと思ったからです。正直に言うと5つです。内容については企業秘密のため申し上げられません。」</p>
+    <div class="test-name">佐藤 □□ 様</div>
+    <div class="test-role">急成長スタートアップ 創業者（急成長の定義は調整中）</div>
+  </div>
+  <div class="test-card">
+    <div class="test-stars">★★★★★</div>
+    <p class="test-text">「会議のたびに『シナジー』という言葉が登場し、最初は不安でしたが、慣れてくると逆に安心感が出てきました。もう離れられません。」</p>
+    <div class="test-name">伊藤 ◎◎ 様</div>
+    <div class="test-role">外資系コンサル出身者（現・弊社顧客、なぜか複雑な表情をされています）</div>
+  </div>
+  <div class="test-card">
+    <div class="test-stars">★★★★★</div>
+    <p class="test-text">「正直、最初の提案書が102ページあって読むのが大変でしたが、全部読んだら『なるほど、まあそうですね』という気持ちになりました。」</p>
+    <div class="test-name">中村 ×× 様</div>
+    <div class="test-role">上場企業 経営企画室 室長（本名は本人の希望により伏せております）</div>
+  </div>
+  <div class="test-card">
+    <div class="test-stars">★★★☆☆</div>
+    <p class="test-text">「星3つです。でもこれはあくまで中間評価で、最終的には5つになると担当者の方がおっしゃっていたので、将来を含めた期待値で言えば5です。」</p>
+    <div class="test-name">小林 △○ 様</div>
+    <div class="test-role">某団体 理事（団体名は現在変更手続き中のため非公開）</div>
+  </div>
+</div>
+</div>
+
+<!-- MEDIA COVERAGE -->
+<div class="media-bg">
+<div class="section-wrap">
+  <div class="gold-rule"></div>
+  <span class="section-label">MEDIA</span>
+  <h2 class="section-h2 reveal" style="margin-bottom:12px;">メディア掲載実績</h2>
+  <p class="section-lead reveal">数多くの媒体に取り上げられました（内容の詳細はリンク切れのため確認できておりません）。</p>
+</div>
+<div class="media-logos reveal">
+  <span class="media-logo">THE NIKKEI</span>
+  <span class="media-logo">YOMIURI</span>
+  <span class="media-logo">BUSINESS INSIDER</span>
+  <span class="media-logo">FORBES JAPAN</span>
+  <span class="media-logo">NHK</span>
+  <span class="media-logo">PRESIDENT</span>
+</div>
+<p style="text-align:center;font-size:.62rem;color:rgba(255,255,255,.18);padding:0 60px 60px;margin-top:16px;">※ 一部は関係者の知人が書いたブログへの言及を含みます。いずれも弊社にとって誇らしい掲載実績です。</p>
+</div>
+
+<!-- NEWS -->
+<div class="news-bg" id="news">
+<div class="section-wrap">
+  <div class="gold-rule"></div>
+  <span class="section-label">NEWS & TOPICS</span>
+  <h2 class="section-h2 reveal">最新ニュース</h2>
+  <p class="section-lead reveal">重要なお知らせから、重要かどうかわからないお知らせまで、幅広くお届けします。</p>
+</div>
+<div class="news-grid reveal">
+  <div class="news-card">
+    <span class="news-date">2026.12.01</span>
+    <div class="news-tag-badge">プレスリリース</div>
+    <p class="news-title">弊社が「第27回・何かの賞」を受賞いたしました。賞の詳細については主催者様の許可待ちのため、現在お伝えできません。</p>
+  </div>
+  <div class="news-card">
+    <span class="news-date">2026.11.15</span>
+    <div class="news-tag-badge">新サービス</div>
+    <p class="news-title">「ホニャラルド・ウルトラ・プレミアム・プロ・プラス」の提供開始を発表。内容・価格・提供時期は調整中です。</p>
+  </div>
+  <div class="news-card">
+    <span class="news-date">2026.10.28</span>
+    <div class="news-tag-badge">イベント</div>
+    <p class="news-title">年次カンファレンス「ホニャコン2026 ～What is Something?～」を来年開催予定。場所・日時・テーマは決まり次第お知らせします。</p>
+  </div>
+  <div class="news-card">
+    <span class="news-date">2026.09.03</span>
+    <div class="news-tag-badge">採用情報</div>
+    <p class="news-title">「何かをしたい人」を積極採用中です。職種・給与・勤務地は応相談。「何かをしたい気持ち」だけお持ちください。</p>
+  </div>
+  <div class="news-card">
+    <span class="news-date">2026.08.11</span>
+    <div class="news-tag-badge">IR情報</div>
+    <p class="news-title">第32期決算に関する重要なお知らせ。内容が重要すぎるため、このページには記載できません。株主の皆様には個別にご連絡…する予定です。</p>
+  </div>
+  <div class="news-card">
+    <span class="news-date">2026.07.07</span>
+    <div class="news-tag-badge">社内NEWS</div>
+    <p class="news-title">社内公募「弊社のビジョンとは何か」を実施。応募数127件のうち「よくわからない」が98件で第1位。現在分析中です。</p>
+  </div>
+</div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2 class="cta-h2 reveal">さあ、何かをはじめましょう。</h2>
+  <p class="cta-p reveal">何から始めればいいかわからない方も、何がしたいかわからない方も、とりあえずお気軽にご連絡ください。私たちも、一緒に考えます。きっと何かになります。</p>
+  <div class="cta-buttons reveal">
+    <a href="#" class="btn-gold">無料相談を予約する</a>
+    <a href="#" class="btn-outline">資料をダウンロード（準備中）</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-en">Honyaraldo Global Solutions</div>
+      <div class="footer-brand-jp">株式会社ホニャラルド・グローバル・ソリューションズ</div>
+      <p class="footer-desc">世界のどこかで、誰かの何かの役に立つことを、私たちは今日も真剣に目指しています。</p>
+      <div class="footer-sns" style="margin-top:24px;">
+        <div class="sns-icon">𝕏</div>
+        <div class="sns-icon">in</div>
+        <div class="sns-icon">f</div>
+        <div class="sns-icon">▶</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-h">サービス</div>
+      <ul class="footer-links">
+        <li><a href="#">シナジー強化</a></li>
+        <li><a href="#">DX推進</a></li>
+        <li><a href="#">グローバル展開</a></li>
+        <li><a href="#">イノベーション共創</a></li>
+        <li><a href="#">サステナビリティ</a></li>
+        <li><a href="#">その他いろいろ</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-h">会社情報</div>
+      <ul class="footer-links">
+        <li><a href="#">私たちについて</a></li>
+        <li><a href="#">経営陣（準備中）</a></li>
+        <li><a href="#">理念（策定中）</a></li>
+        <li><a href="#">沿革</a></li>
+        <li><a href="#">アクセス</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-h">投資家向け</div>
+      <ul class="footer-links">
+        <li><a href="#">IR情報（非公開）</a></li>
+        <li><a href="#">財務情報（要NDA）</a></li>
+        <li><a href="#">上場計画（未定）</a></li>
+        <li><a href="#">株主優待（構想中）</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-h">サポート</div>
+      <ul class="footer-links">
+        <li><a href="#">お問い合わせ</a></li>
+        <li><a href="#">FAQ（鋭意作成中）</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+        <li><a href="#">利用規約（近日公開）</a></li>
+        <li><a href="#">Cookie設定</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 株式会社ホニャラルド・グローバル・ソリューションズ All Rights Reserved.</span>
+    <div class="footer-badges">
+      <span class="badge">ISO ???? 取得予定</span>
+      <span class="badge">プライバシーマーク申請中</span>
+      <span class="badge">東証上場準備中</span>
+      <span class="badge">なんか認定</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── LOADING ── */
+(function(){
+  const bar = document.getElementById('loadBar');
+  const pct = document.getElementById('loadPct');
+  const overlay = document.getElementById('loading');
+  let p = 0;
+  const iv = setInterval(()=>{
+    p += Math.random()*18;
+    if(p >= 100){ p = 100; clearInterval(iv);
+      setTimeout(()=>{ overlay.classList.add('done'); }, 300);
+    }
+    bar.style.width = p + '%';
+    pct.textContent = Math.floor(p) + '%';
+  }, 80);
+  bar.style.width = '0%';
+  setTimeout(()=>{ bar.style.width = '100%'; }, 100);
+})();
+
+/* ── PARTICLES ── */
+(function(){
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let W, H, pts=[];
+  function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  for(let i=0;i<90;i++) pts.push({
+    x:Math.random()*2000, y:Math.random()*1200,
+    vx:(Math.random()-.5)*.25, vy:(Math.random()-.5)*.25,
+    r:Math.random()*1.2+.3, a:Math.random()*.5+.1
+  });
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0) p.x=W; if(p.x>W) p.x=0;
+      if(p.y<0) p.y=H; if(p.y>H) p.y=0;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(201,168,76,${p.a})`;
+      ctx.fill();
+    });
+    // connections
+    for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){
+        ctx.beginPath();
+        ctx.moveTo(pts[i].x,pts[i].y);
+        ctx.lineTo(pts[j].x,pts[j].y);
+        ctx.strokeStyle=`rgba(201,168,76,${.08*(1-d/120)})`;
+        ctx.lineWidth=.5;
+        ctx.stroke();
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ── SCROLL HEADER ── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('header').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ── REVEAL ── */
+(function(){
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+})();
+
+/* ── COUNT UP ── */
+(function(){
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseFloat(el.dataset.target);
+      const isFloat = target % 1 !== 0;
+      let cur = 0;
+      const step = target / 60;
+      const iv = setInterval(()=>{
+        cur += step;
+        if(cur >= target){ cur = target; clearInterval(iv); }
+        el.textContent = isFloat ? cur.toFixed(1) : Math.floor(cur);
+      }, 24);
+      obs.unobserve(el);
+    });
+  },{threshold:.5});
+  document.querySelectorAll('.count-up').forEach(el=>obs.observe(el));
+})();
+</script>
+</body>
+</html>
