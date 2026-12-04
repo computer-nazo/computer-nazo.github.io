@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>サービス | 株式会社ホニャラルド・グローバル・ソリューションズ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;400;700;900&family=Noto+Sans+JP:wght@100;300;400;700&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:  #060e1d;
+  --navy2: #0a1628;
+  --navy3: #0d1f38;
+  --gold:  #c9a84c;
+  --gold2: #e8d5a3;
+  --gold3: #f5edd8;
+  --muted: #8a9ab0;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top,0px);
+  padding-bottom: env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after { box-sizing: inherit; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Noto Sans JP', sans-serif; background: var(--navy); color: #fff; overflow-x: hidden; line-height: 1.8; }
+
+/* ── HEADER ── */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 64px; height: 80px;
+  background: rgba(6,14,29,.95); backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201,168,76,.18);
+  transition: height .3s;
+}
+header.scrolled { height: 64px; }
+.logo-wrap { display: flex; flex-direction: column; gap: 3px; text-decoration: none; }
+.logo-en { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 300; color: var(--gold); letter-spacing: .12em; }
+.logo-jp { font-size: .58rem; font-weight: 100; color: rgba(201,168,76,.5); letter-spacing: .15em; }
+nav { display: flex; align-items: center; gap: 36px; }
+nav a {
+  font-size: .75rem; font-weight: 300; color: rgba(255,255,255,.6);
+  text-decoration: none; letter-spacing: .06em; position: relative; padding-bottom: 2px; transition: color .2s;
+}
+nav a::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+nav a:hover { color: var(--gold); }
+nav a:hover::after, nav a.active::after { transform: scaleX(1); }
+nav a.active { color: var(--gold); }
+.nav-btn { background: transparent; border: 1px solid rgba(201,168,76,.5); color: var(--gold); padding: 9px 24px; font-size: .72rem; letter-spacing: .1em; cursor: pointer; font-family: inherit; transition: background .2s, color .2s; }
+.nav-btn:hover { background: var(--gold); color: var(--navy); }
+
+/* ── PAGE HERO ── */
+.page-hero {
+  padding: 160px 64px 100px;
+  background: linear-gradient(170deg, var(--navy) 60%, #0d1e36);
+  position: relative; overflow: hidden;
+}
+.page-hero::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,.3), transparent);
+}
+.page-hero::after {
+  content: 'SERVICE';
+  position: absolute; right: 60px; top: 50%; transform: translateY(-50%);
+  font-family: 'Cormorant Garamond', serif; font-size: 12rem; font-weight: 300;
+  color: rgba(201,168,76,.04); letter-spacing: -.02em; pointer-events: none;
+  white-space: nowrap;
+}
+.breadcrumb {
+  display: flex; align-items: center; gap: 10px;
+  font-size: .65rem; color: rgba(255,255,255,.3); letter-spacing: .08em;
+  margin-bottom: 36px;
+}
+.breadcrumb a { color: rgba(255,255,255,.3); text-decoration: none; transition: color .2s; }
+.breadcrumb a:hover { color: var(--gold); }
+.breadcrumb-sep { color: rgba(201,168,76,.4); }
+.page-hero-label {
+  font-size: .62rem; letter-spacing: .3em; color: var(--gold);
+  margin-bottom: 20px; display: block; font-weight: 300;
+}
+.page-hero h1 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(2.4rem, 5vw, 4.5rem); font-weight: 900;
+  line-height: 1.2; max-width: 700px;
+  margin-bottom: 24px;
+}
+.page-hero-sub {
+  font-size: .9rem; font-weight: 100; color: rgba(255,255,255,.45);
+  max-width: 540px; line-height: 2.2;
+}
+
+/* ── SERVICE NAV ── */
+.svc-nav-wrap {
+  position: sticky; top: 80px; z-index: 400;
+  background: rgba(6,14,29,.97); backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201,168,76,.1);
+}
+.svc-nav {
+  display: flex; overflow-x: auto; scrollbar-width: none;
+  max-width: 1200px; margin: 0 auto; padding: 0 64px;
+}
+.svc-nav::-webkit-scrollbar { display: none; }
+.svc-nav-item {
+  flex-shrink: 0; padding: 20px 28px;
+  font-size: .72rem; font-weight: 300; color: rgba(255,255,255,.4);
+  letter-spacing: .06em; cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color .2s, border-color .2s;
+  white-space: nowrap;
+}
+.svc-nav-item:hover { color: rgba(255,255,255,.75); }
+.svc-nav-item.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ── MAIN LAYOUT ── */
+.main-wrap { max-width: 1200px; margin: 0 auto; padding: 0 64px; }
+
+/* ── SERVICE SECTION ── */
+.svc-section {
+  padding: 100px 0;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+.svc-section:last-child { border-bottom: none; }
+
+.svc-header {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  align-items: start; margin-bottom: 72px;
+}
+.svc-header-left {}
+.svc-num-large {
+  font-family: 'Cormorant Garamond', serif; font-size: 7rem; font-weight: 300;
+  color: rgba(201,168,76,.1); line-height: 1; display: block; margin-bottom: -16px;
+}
+.svc-category {
+  font-size: .6rem; letter-spacing: .3em; color: var(--gold);
+  margin-bottom: 16px; display: block; font-weight: 300;
+}
+.svc-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-weight: 700;
+  line-height: 1.35; margin-bottom: 24px;
+}
+.svc-lead {
+  font-size: .88rem; font-weight: 300; color: rgba(255,255,255,.5);
+  line-height: 2.2;
+}
+.svc-header-right {
+  padding-top: 20px;
+}
+.svc-catch {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: clamp(1.3rem, 2vw, 1.8rem); font-weight: 300;
+  color: rgba(255,255,255,.65); line-height: 1.6;
+  border-left: 2px solid var(--gold); padding-left: 24px;
+  margin-bottom: 32px;
+}
+.svc-body {
+  font-size: .82rem; font-weight: 100; color: rgba(255,255,255,.4);
+  line-height: 2.4;
+}
+.svc-body p { margin-bottom: 1.2em; }
+
+/* ── FEATURE CARDS ── */
+.feature-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 1px;
+  background: rgba(201,168,76,.08); margin-bottom: 60px;
+}
+.feature-card {
+  background: var(--navy2); padding: 40px 32px;
+  transition: background .25s;
+}
+.feature-card:hover { background: var(--navy3); }
+.feature-icon { font-size: 1.6rem; margin-bottom: 18px; display: block; }
+.feature-title { font-size: .85rem; font-weight: 700; color: var(--gold2); margin-bottom: 12px; }
+.feature-desc { font-size: .75rem; font-weight: 100; color: rgba(255,255,255,.35); line-height: 2.1; }
+
+/* ── PROCESS STEPS ── */
+.process-label {
+  font-size: .6rem; letter-spacing: .28em; color: var(--muted);
+  margin-bottom: 32px; display: block;
+}
+.process-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; position: relative; }
+.process-steps::before {
+  content: ''; position: absolute;
+  top: 20px; left: calc(12.5% + 1px); right: calc(12.5% + 1px); height: 1px;
+  background: linear-gradient(90deg, var(--gold), rgba(201,168,76,.2));
+}
+.step { padding: 0 20px 0 0; position: relative; }
+.step-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
+  margin-bottom: 20px; position: relative; z-index: 1;
+  box-shadow: 0 0 10px rgba(201,168,76,.5);
+}
+.step-num { font-family: 'Cormorant Garamond', serif; font-size: .75rem; color: var(--gold); letter-spacing: .1em; margin-bottom: 8px; display: block; }
+.step-title { font-size: .78rem; font-weight: 700; color: rgba(255,255,255,.75); margin-bottom: 8px; }
+.step-desc { font-size: .7rem; font-weight: 100; color: rgba(255,255,255,.3); line-height: 1.9; }
+
+/* ── RESULTS BAND ── */
+.results-band {
+  background: rgba(201,168,76,.05); border: 1px solid rgba(201,168,76,.1);
+  padding: 48px 52px; display: flex; gap: 0; margin: 60px 0 0;
+}
+.result-item { flex: 1; text-align: center; padding: 0 32px; border-right: 1px solid rgba(201,168,76,.1); }
+.result-item:last-child { border-right: none; }
+.result-val {
+  font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 600;
+  color: var(--gold); display: block; line-height: 1;
+}
+.result-label { font-size: .65rem; font-weight: 100; color: rgba(255,255,255,.35); margin-top: 8px; display: block; letter-spacing: .06em; }
+.result-note { font-size: .55rem; color: rgba(255,255,255,.18); margin-top: 4px; display: block; }
+
+/* ── CASE STUDY ── */
+.case-wrap {
+  border: 1px solid rgba(201,168,76,.12); padding: 48px;
+  display: grid; grid-template-columns: 1fr 2fr; gap: 48px;
+  align-items: start; margin-top: 60px;
+}
+.case-label { font-size: .58rem; letter-spacing: .22em; color: var(--gold); margin-bottom: 12px; display: block; }
+.case-company { font-family: 'Noto Serif JP', serif; font-size: 1.2rem; font-weight: 700; color: var(--gold2); margin-bottom: 8px; }
+.case-industry { font-size: .7rem; color: rgba(255,255,255,.3); }
+.case-quote {
+  font-size: .85rem; font-weight: 300; color: rgba(255,255,255,.55);
+  line-height: 2.2; font-style: italic;
+  border-left: 2px solid rgba(201,168,76,.3); padding-left: 20px;
+  margin-bottom: 20px;
+}
+.case-attr { font-size: .7rem; color: rgba(255,255,255,.25); }
+
+/* ── PRICING ── */
+.pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(201,168,76,.08); margin-top: 60px; }
+.plan-card {
+  background: var(--navy2); padding: 48px 36px;
+  position: relative; transition: background .25s;
+}
+.plan-card.featured { background: var(--navy3); }
+.plan-card.featured::before {
+  content: 'RECOMMENDED';
+  position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+  background: var(--gold); color: var(--navy);
+  font-size: .58rem; font-weight: 700; letter-spacing: .15em;
+  padding: 4px 16px;
+}
+.plan-name { font-size: .68rem; letter-spacing: .2em; color: var(--gold); margin-bottom: 16px; display: block; }
+.plan-price {
+  font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 600;
+  color: #fff; line-height: 1; margin-bottom: 4px;
+}
+.plan-unit { font-size: .72rem; color: rgba(255,255,255,.3); margin-bottom: 24px; display: block; }
+.plan-desc { font-size: .75rem; font-weight: 100; color: rgba(255,255,255,.4); line-height: 2; margin-bottom: 28px; }
+.plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
+.plan-features li { font-size: .72rem; color: rgba(255,255,255,.45); display: flex; gap: 10px; align-items: flex-start; }
+.plan-features li::before { content: '—'; color: var(--gold); flex-shrink: 0; }
+.plan-btn {
+  display: block; width: 100%; padding: 14px;
+  background: transparent; border: 1px solid rgba(201,168,76,.4);
+  color: var(--gold); font-size: .72rem; letter-spacing: .1em;
+  cursor: pointer; font-family: inherit; transition: background .2s, color .2s; text-align: center;
+}
+.plan-card.featured .plan-btn { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+.plan-btn:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+
+/* ── FAQ ── */
+.faq-list { margin-top: 60px; }
+.faq-item {
+  border-top: 1px solid rgba(255,255,255,.07);
+  padding: 28px 0;
+}
+.faq-item:last-child { border-bottom: 1px solid rgba(255,255,255,.07); }
+.faq-q {
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer; gap: 24px;
+}
+.faq-q-text { font-size: .88rem; font-weight: 400; color: rgba(255,255,255,.75); line-height: 1.6; }
+.faq-toggle {
+  flex-shrink: 0; width: 28px; height: 28px;
+  border: 1px solid rgba(201,168,76,.3); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold); font-size: .9rem; transition: transform .3s;
+}
+.faq-item.open .faq-toggle { transform: rotate(45deg); }
+.faq-a {
+  font-size: .78rem; font-weight: 100; color: rgba(255,255,255,.35);
+  line-height: 2.2; max-height: 0; overflow: hidden;
+  transition: max-height .4s ease, padding .3s;
+}
+.faq-item.open .faq-a { max-height: 300px; padding-top: 20px; }
+
+/* ── SECTION DIVIDER ── */
+.section-divider {
+  display: flex; align-items: center; gap: 20px;
+  margin-bottom: 48px;
+}
+.section-divider-line { flex: 1; height: 1px; background: rgba(201,168,76,.12); }
+.section-divider-label { font-size: .6rem; letter-spacing: .22em; color: rgba(201,168,76,.5); white-space: nowrap; }
+
+/* ── CTA ── */
+.page-cta {
+  background: linear-gradient(135deg, var(--navy2), var(--navy3));
+  border-top: 1px solid rgba(201,168,76,.1);
+  padding: 100px 64px; text-align: center; position: relative; overflow: hidden;
+}
+.page-cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 50% 70% at 50% 100%, rgba(201,168,76,.06), transparent);
+}
+.page-cta h2 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 900;
+  margin-bottom: 16px; position: relative; z-index: 1;
+}
+.page-cta p {
+  font-size: .88rem; font-weight: 100; color: rgba(255,255,255,.4);
+  max-width: 440px; margin: 0 auto 44px; line-height: 2.2;
+  position: relative; z-index: 1;
+}
+.cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+.btn-gold { background: var(--gold); color: var(--navy); padding: 16px 48px; font-weight: 700; font-size: .78rem; letter-spacing: .1em; border: none; cursor: pointer; text-decoration: none; display: inline-block; transition: opacity .2s; }
+.btn-gold:hover { opacity: .85; }
+.btn-outline { border: 1px solid rgba(201,168,76,.4); color: rgba(255,255,255,.65); padding: 16px 48px; font-size: .78rem; letter-spacing: .06em; text-decoration: none; display: inline-block; background: transparent; transition: border-color .2s, color .2s; }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── FOOTER ── */
+footer { background: #03080f; padding: 60px 64px 28px; border-top: 1px solid rgba(201,168,76,.1); }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.05); }
+.footer-brand-en { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 300; color: var(--gold); letter-spacing: .1em; margin-bottom: 6px; }
+.footer-brand-jp { font-size: .6rem; color: rgba(201,168,76,.4); letter-spacing: .1em; margin-bottom: 16px; }
+.footer-desc { font-size: .7rem; font-weight: 100; color: rgba(255,255,255,.22); line-height: 2.1; max-width: 220px; }
+.footer-col-h { font-size: .62rem; letter-spacing: .18em; color: rgba(255,255,255,.35); margin-bottom: 18px; font-weight: 300; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+.footer-links a { font-size: .7rem; font-weight: 100; color: rgba(255,255,255,.22); text-decoration: none; transition: color .2s; }
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; flex-wrap: wrap; gap: 12px; }
+.footer-copy { font-size: .62rem; color: rgba(255,255,255,.18); }
+.footer-badges { display: flex; gap: 10px; flex-wrap: wrap; }
+.badge { padding: 3px 10px; border: 1px solid rgba(255,255,255,.07); font-size: .58rem; color: rgba(255,255,255,.18); letter-spacing: .05em; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1000px) {
+  header { padding: 0 24px; }
+  nav { display: none; }
+  .page-hero { padding: 130px 24px 72px; }
+  .page-hero::after { display: none; }
+  .main-wrap { padding: 0 24px; }
+  .svc-nav { padding: 0 24px; }
+  .svc-header { grid-template-columns: 1fr; gap: 36px; }
+  .feature-grid { grid-template-columns: 1fr 1fr; }
+  .process-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .process-steps::before { display: none; }
+  .results-band { flex-wrap: wrap; gap: 32px; padding: 36px 28px; }
+  .result-item { flex: 1 1 40%; border-right: none; border-bottom: 1px solid rgba(201,168,76,.1); padding-bottom: 24px; }
+  .result-item:last-child { border-bottom: none; }
+  .case-wrap { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .page-cta { padding: 72px 24px; }
+  footer { padding: 48px 24px 24px; }
+  .svc-num-large { font-size: 5rem; }
+}
+@media (max-width: 600px) {
+  .feature-grid { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <a href="index.html" class="logo-wrap">
+    <div class="logo-en">Honyaraldo Global</div>
+    <div class="logo-jp">株式会社ホニャラルド・グローバル・ソリューションズ</div>
+  </a>
+  <nav>
+    <a href="index.html#philosophy">理念</a>
+    <a href="service.html" class="active">サービス</a>
+    <a href="index.html#global">グローバル</a>
+    <a href="index.html#awards">受賞歴</a>
+    <a href="index.html#news">ニュース</a>
+    <button class="nav-btn">お問い合わせ</button>
+  </nav>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="breadcrumb">
+    <a href="index.html">ホーム</a>
+    <span class="breadcrumb-sep">›</span>
+    <span>サービス</span>
+  </div>
+  <span class="page-hero-label">SERVICES</span>
+  <h1>私たちができること、<br>たぶんできること。</h1>
+  <p class="page-hero-sub">世界最高水準の技術と、圧倒的な何かを組み合わせ、お客様のビジネスに新しい「何か」をもたらします。その何かが具体的に何かは、ご相談のうえ決定いたします。</p>
+</div>
+
+<!-- SERVICE NAV -->
+<div class="svc-nav-wrap">
+  <div class="svc-nav">
+    <div class="svc-nav-item active" onclick="scrollTo('svc-01')">シナジー強化</div>
+    <div class="svc-nav-item" onclick="scrollTo('svc-02')">DX推進</div>
+    <div class="svc-nav-item" onclick="scrollTo('svc-03')">グローバル展開</div>
+    <div class="svc-nav-item" onclick="scrollTo('svc-04')">イノベーション共創</div>
+    <div class="svc-nav-item" onclick="scrollTo('svc-05')">サステナビリティ</div>
+    <div class="svc-nav-item" onclick="scrollTo('svc-06')">なんでも</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+
+  <!-- ════ SERVICE 01 ════ -->
+  <div class="svc-section" id="svc-01">
+    <div class="svc-header">
+      <div class="svc-header-left">
+        <span class="svc-num-large">01</span>
+        <span class="svc-category">STRATEGIC SYNERGY</span>
+        <h2 class="svc-title">ストラテジック・<br>シナジー強化ソリューション</h2>
+        <p class="svc-lead">組織の「何か」を最大化するため、あらゆる角度から組織を見つめ直し、見つめ直した結果をご報告します。その後どうするかは、一緒に考えます。</p>
+      </div>
+      <div class="svc-header-right">
+        <p class="svc-catch">「シナジーとは、1+1が2より大きくなることである。なぜ大きくなるのかは、シナジーだからである。」</p>
+        <div class="svc-body">
+          <p>現代のビジネス環境において、シナジーはもはや選択肢ではなく必須です。しかし多くの企業が「シナジーとは何か」を理解しないまま、シナジーを求めてシナジーし続けています。</p>
+          <p>弊社のシナジー強化ソリューションは、まず「御社のシナジーはどこにありますか？」という問いから始まります。多くのお客様がこの時点で「そういえば…」となります。そこが、私たちの出番です。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-label">提供内容</div>
+      <div class="section-divider-line"></div>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🔍</span>
+        <div class="feature-title">シナジー発掘診断</div>
+        <p class="feature-desc">御社のどこかに眠るシナジーを徹底的に探します。見つからなかった場合も、「探した」という事実が残るため、一定の価値があります。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🧩</span>
+        <div class="feature-title">クロスファンクショナル整合</div>
+        <p class="feature-desc">部門をまたいだ会議を増やすことで、コミュニケーションを活性化します。会議が増えることで生産性が下がる場合は、それもシナジーの一形態とご理解ください。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📊</span>
+        <div class="feature-title">シナジーKPI設計</div>
+        <p class="feature-desc">「シナジーが発生している」ことを証明する独自指標を設計します。測定方法は弊社が考案するため、基本的に良い結果が出ます。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🗺️</span>
+        <div class="feature-title">ロードマップ策定</div>
+        <p class="feature-desc">美しいロードマップをスライドで提供します。ロードマップ上の各マイルストーンが何を意味するかは、マイルストーンに近づいた際にご説明いたします。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">💼</span>
+        <div class="feature-title">エグゼクティブ研修</div>
+        <p class="feature-desc">経営層向けに「シナジーとは何か」を2日間で教える研修です。研修後も「シナジーとは何か」がわからない場合、フォローアップ研修（別途有料）をご提案します。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📋</span>
+        <div class="feature-title">シナジーレポート提出</div>
+        <p class="feature-desc">月次でシナジーの状況をA4換算80〜120ページのレポートで提出します。読み切れなかったページにも重要な内容が含まれることをお約束します。</p>
+      </div>
+    </div>
+
+    <div class="section-divider" style="margin-top:60px;">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-label">導入の流れ</div>
+      <div class="section-divider-line"></div>
+    </div>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-dot"></div>
+        <span class="step-num">PHASE 01</span>
+        <div class="step-title">ヒアリング</div>
+        <p class="step-desc">御社の課題を2〜4時間かけて丁寧にお聞きします。その後「なるほど」と言います。</p>
+      </div>
+      <div class="step">
+        <div class="step-dot"></div>
+        <span class="step-num">PHASE 02</span>
+        <div class="step-title">分析・診断</div>
+        <p class="step-desc">独自フレームワーク「HONYAFRAME™」でデータを分析します。フレームワークの詳細は企業秘密です。</p>
+      </div>
+      <div class="step">
+        <div class="step-dot"></div>
+        <span class="step-num">PHASE 03</span>
+        <div class="step-title">提案・合意</div>
+        <p class="step-desc">120ページの提案書をご提出します。ご質問は何でも「おっしゃる通りです」でお答えします。</p>
+      </div>
+      <div class="step">
+        <div class="step-dot"></div>
+        <span class="step-num">PHASE 04</span>
+        <div class="step-title">実行・伴走</div>
+        <p class="step-desc">実行フェーズでは弊社担当者が週1回訪問します。訪問の目的は「お顔を見ること」です。</p>
+      </div>
+    </div>
+
+    <div class="results-band">
+      <div class="result-item">
+        <span class="result-val">847%</span>
+        <span class="result-label">シナジー向上率（平均）</span>
+        <span class="result-note">※ シナジーの定義は弊社独自基準によります</span>
+      </div>
+      <div class="result-item">
+        <span class="result-val">∞</span>
+        <span class="result-label">可能性の増加量</span>
+        <span class="result-note">※ 数学的根拠はございません</span>
+      </div>
+      <div class="result-item">
+        <span class="result-val">0件</span>
+        <span class="result-label">クレーム件数</span>
+        <span class="result-note">※ クレーム窓口が見つからなかった件数は含まれておりません</span>
+      </div>
+      <div class="result-item">
+        <span class="result-val">4.9</span>
+        <span class="result-label">顧客満足度（5点満点）</span>
+        <span class="result-note">※ 回答者は全員弊社関係者です</span>
+      </div>
+    </div>
+
+    <div class="case-wrap">
+      <div>
+        <span class="case-label">CASE STUDY</span>
+        <div class="case-company">某大手メーカーA社</div>
+        <div class="case-industry">製造業（詳細は守秘義務により非公開）</div>
+      </div>
+      <div>
+        <p class="case-quote">「導入前は社内の各部門がバラバラに動いていましたが、ホニャラルド社の支援により、各部門がバラバラに動きながらも、なんとなく同じ方向を向いていると感じられるようになりました。これがシナジーだと今は理解しています（たぶん）。」</p>
+        <span class="case-attr">A社 DX推進本部 部長代理補佐（非公開） 様</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ SERVICE 02 ════ -->
+  <div class="svc-section" id="svc-02">
+    <div class="svc-header">
+      <div class="svc-header-left">
+        <span class="svc-num-large">02</span>
+        <span class="svc-category">DIGITAL TRANSFORMATION</span>
+        <h2 class="svc-title">次世代デジタル・<br>トランスフォーメーション</h2>
+        <p class="svc-lead">AI・ブロックチェーン・量子コンピュータ・メタバース・Web3.0・その他話題の技術を全部組み合わせて、お客様のビジネスを「なんかすごい感じ」に変革します。</p>
+      </div>
+      <div class="svc-header-right">
+        <p class="svc-catch">「デジタルとは、0と1である。その0と1を使って、御社の課題を解決する。これがDXである（と我々は理解しています）。」</p>
+        <div class="svc-body">
+          <p>DXとは単なるIT化ではありません。しかし、IT化でもなければ何なのかは、業界全体でまだ議論中です。弊社もその議論に参加しており、現在も継続中です。</p>
+          <p>重要なのは、「DXをやっている」という事実です。その内容よりも、DXに取り組む姿勢が、現代のビジネスでは評価されます。弊社はその「姿勢」を全力でサポートします。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-label">提供内容</div>
+      <div class="section-divider-line"></div>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🤖</span>
+        <div class="feature-title">AI導入支援</div>
+        <p class="feature-desc">ChatGPTの社内利用ルールを策定します（3ページ）。その後「AI活用企業」として名乗ることが可能になります。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">⛓️</span>
+        <div class="feature-title">ブロックチェーン活用</div>
+        <p class="feature-desc">何かにブロックチェーンを使います。何に使うかはプロジェクト開始後に決定します。「ブロックチェーンを使った」という事実は残ります。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌐</span>
+        <div class="feature-title">メタバースオフィス構築</div>
+        <p class="feature-desc">バーチャル空間に御社のオフィスを作ります。誰も使わなくなるまでの期間は、平均3週間です（弊社調べ）。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">☁️</span>
+        <div class="feature-title">クラウド移行</div>
+        <p class="feature-desc">オンプレミスから何かのクラウドに移行します。移行後のコストが上がる場合、それは「スケーラビリティへの投資」とご理解ください。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📱</span>
+        <div class="feature-title">アプリ開発</div>
+        <p class="feature-desc">社内向けアプリを開発します。機能要件は後で決めましょう。まずアプリを作ることが大切です。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📈</span>
+        <div class="feature-title">データ利活用</div>
+        <p class="feature-desc">御社のデータを「活用」します。活用の定義については、データを見てから判断いたします。まずはデータを全部ください。</p>
+      </div>
+    </div>
+
+    <div class="results-band">
+      <div class="result-item">
+        <span class="result-val">AI</span>
+        <span class="result-label">導入技術（代表例）</span>
+        <span class="result-note">※ 他にもたくさんありますが略します</span>
+      </div>
+      <div class="result-item">
+        <span class="result-val">3週</span>
+        <span class="result-label">平均メタバース利用期間</span>
+        <span class="result-note">※ その後は「導入した実績」として活用できます</span>
+      </div>
+      <div class="result-item">
+        <span class="result-val">要相談</span>
+        <span class="result-label">費用感</span>
+        <span class="result-note">※ 相談の結果「高い」となる場合がございます</span>
+      </div>
+      <div class="result-item">
+        <span class="result-val">多数</span>
+        <span class="result-label">導入実績</span>
+        <span class="result-note">※ 多数の定義は守秘義務により非公開です</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ SERVICE 03 ════ -->
+  <div class="svc-section" id="svc-03">
+    <div class="svc-header">
+      <div class="svc-header-left">
+        <span class="svc-num-large">03</span>
+        <span class="svc-category">GLOBAL EXPANSION</span>
+        <h2 class="svc-title">グローバル・<br>エクスパンション支援</h2>
+        <p class="svc-lead">世界190カ国以上のネットワーク（予定）を活用し、お客様のグローバル展開をサポートします。現地の複雑な事情も、弊社なら一緒に困ります。</p>
+      </div>
+      <div class="svc-header-right">
+        <p class="svc-catch">「海外は、国内とは異なる。これが、グローバルの本質である。」</p>
+        <div class="svc-body">
+          <p>グローバル展開において最も重要なのは「海外に出る」という決断です。どの国に出るかは二の次です。弊社はその「決断」を後押しし、その後の「どうする？」を一緒に考えます。</p>
+          <p>弊社グローバル事業部には、海外出張経験豊富なスタッフが在籍しています。訪問国はハワイ・グアム・韓国を中心とした7カ国で、現在8カ国目を目指して社内公募中です。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-label">対応地域</div>
+      <div class="section-divider-line"></div>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🌏</span>
+        <div class="feature-title">アジア太平洋</div>
+        <p class="feature-desc">最も得意な地域です。Google翻訳と現地飲食店のクチコミを活用した独自調査で、高精度な市場分析をご提供します。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌍</span>
+        <div class="feature-title">ヨーロッパ</div>
+        <p class="feature-desc">対応可能です。ただし時差があるため、返信が遅れる場合があります。現地パートナー候補をLinkedInで探しながら進めます。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌎</span>
+        <div class="feature-title">北米・南米</div>
+        <p class="feature-desc">英語が通じるため、比較的対応しやすいです。南米については、スペイン語学習中の担当者がおり、来年には対応できる見込みです。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🗺️</span>
+        <div class="feature-title">中東・アフリカ</div>
+        <p class="feature-desc">対応を検討中です。ご関心をお持ちの方はお問い合わせください。弊社も一緒に勉強いたします。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🧭</span>
+        <div class="feature-title">その他の地域</div>
+        <p class="feature-desc">世界には196カ国あります。弊社は上記以外の地域にも「何かできるかもしれない」という前向きな姿勢でのぞみます。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌌</span>
+        <div class="feature-title">宇宙（将来対応予定）</div>
+        <p class="feature-desc">地球外展開も視野に入れています。現時点では具体的な計画はありませんが、「グローバル」を「ユニバーサル」に昇格させる構想があります。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ SERVICE 04 ════ -->
+  <div class="svc-section" id="svc-04">
+    <div class="svc-header">
+      <div class="svc-header-left">
+        <span class="svc-num-large">04</span>
+        <span class="svc-category">OPEN INNOVATION</span>
+        <h2 class="svc-title">イノベーション・<br>エコシステム共創</h2>
+        <p class="svc-lead">スタートアップ・大企業・行政・宇宙人を巻き込んだオープンイノベーションで、既成概念を破壊します。何を作るかは、イノベーションしながら決めます。</p>
+      </div>
+      <div class="svc-header-right">
+        <p class="svc-catch">「イノベーションは、イノベーションしようとした時に生まれる。たぶん。」</p>
+        <div class="svc-body">
+          <p>イノベーションを起こすには、まずイノベーティブな雰囲気が必要です。スタンディングデスク、ホワイトボード壁、観葉植物、フリーアドレス。弊社はイノベーション環境の整備から支援します。</p>
+          <p>次のステップは「アイデアソン」です。付箋をたくさん使います。付箋に書いたアイデアをうまく実行するフェーズについては、現在プログラムを開発中です（2022年から）。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-label">プログラムラインナップ</div>
+      <div class="section-divider-line"></div>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🏃</span>
+        <div class="feature-title">ハッカソン開催支援</div>
+        <p class="feature-desc">48時間でプロトタイプを作るイベントを開催します。参加者の体力消耗後に「これがアジャイルです」とご説明します。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🤝</span>
+        <div class="feature-title">スタートアップマッチング</div>
+        <p class="feature-desc">イノベーティブなスタートアップをご紹介します。資金調達中の知人のスタートアップが多数あります。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔬</span>
+        <div class="feature-title">PoC支援</div>
+        <p class="feature-desc">概念実証（PoC）を実施します。PoCの後に本番導入する確率は業界平均12%ですが、PoCをやったという実績は100%残ります。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ SERVICE 05 ════ -->
+  <div class="svc-section" id="svc-05">
+    <div class="svc-header">
+      <div class="svc-header-left">
+        <span class="svc-num-large">05</span>
+        <span class="svc-category">SUSTAINABILITY</span>
+        <h2 class="svc-title">サステナビリティ・<br>インパクト経営</h2>
+        <p class="svc-lead">ESG・SDGs・CSV・CSR・CDP・SBT・RE100……あらゆるアルファベットに対応。地球と社会に何かいいことをしたい気持ちを、形にします。</p>
+      </div>
+      <div class="svc-header-right">
+        <p class="svc-catch">「持続可能な開発とは、持続可能な形で、開発を続けることである。これは重要なことを言っている。」</p>
+        <div class="svc-body">
+          <p>サステナビリティ経営において最も重要なのは「取り組んでいる姿勢を見せること」です。弊社はサステナビリティレポートの制作、ESGスコアの向上支援、SDGsバッジのデザインなど、「見える化」を徹底サポートします。</p>
+          <p>内部的な取り組みについては、「順次対応中」という表現でお茶を濁すためのコミュニケーション戦略もご提供できます。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-label">対応アルファベット一覧</div>
+      <div class="section-divider-line"></div>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🌱</span>
+        <div class="feature-title">ESGレーティング向上</div>
+        <p class="feature-desc">ESGスコアの向上に向けた戦略を立案します。スコアを高く見せるための開示方法について、豊富な知見があります。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🎯</span>
+        <div class="feature-title">SDGs目標設定</div>
+        <p class="feature-desc">17のSDGs目標のうち、達成可能そうなものを選んで御社のターゲットとして設定します。全部を目標にする企業もありますが、弊社は現実的なアドバイスをします（概念的には）。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📄</span>
+        <div class="feature-title">統合報告書制作</div>
+        <p class="feature-desc">美しい統合報告書を制作します。読む人がほとんどいないことはわかっていますが、存在すること自体に意義があります。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">♻️</span>
+        <div class="feature-title">カーボンニュートラル宣言</div>
+        <p class="feature-desc">カーボンニュートラルを宣言するお手伝いをします。宣言後に何をするかは、宣言してから考えましょう。まず宣言が大事です。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🤲</span>
+        <div class="feature-title">ステークホルダー対話</div>
+        <p class="feature-desc">様々なステークホルダーと対話します。対話の結果が業績に直結するかどうかについては、長期的な視点でご評価ください（非常に長期的な視点で）。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌍</span>
+        <div class="feature-title">その他アルファベット対応</div>
+        <p class="feature-desc">新しいアルファベットの略語が登場しても即座に対応します。弊社は略語の収集と解釈が得意です。意味の深掘りは応相談です。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ SERVICE 06 ════ -->
+  <div class="svc-section" id="svc-06">
+    <div class="svc-header">
+      <div class="svc-header-left">
+        <span class="svc-num-large">06</span>
+        <span class="svc-category">WHATEVER YOU NEED</span>
+        <h2 class="svc-title">その他・<br>なんでもソリューション</h2>
+        <p class="svc-lead">上記のいずれにも当てはまらないお悩みを、弊社は最も得意としています。なぜなら、定義がないことには失敗もないからです。</p>
+      </div>
+      <div class="svc-header-right">
+        <p class="svc-catch">「どんな課題にも、何かできることは必ずある。それが何かは、会ってから考えよう。」</p>
+        <div class="svc-body">
+          <p>弊社の「なんでもソリューション」部門は、社内で最も自由な発想を持つメンバーで構成されています。彼らに共通するのは「とりあえず話を聞く」という姿勢です。</p>
+          <p>過去の対応実績には、「会社の雰囲気が暗い」「社長の話が長い」「なんか成長したい」「競合に勝ちたいが何が違うかわからない」などがあります。すべてに対し、真剣に向き合いました（結果は守秘義務により非公開）。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-label">よくある相談例</div>
+      <div class="section-divider-line"></div>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-icon">😶</span>
+        <div class="feature-title">「なんか、うまくいかない」</div>
+        <p class="feature-desc">最も多いご相談です。まずコーヒーを飲みながら話を聞き、その後「そうですね」とお答えします。解決策は次回お持ちします。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🤔</span>
+        <div class="feature-title">「競合と何が違うかわからない」</div>
+        <p class="feature-desc">差別化戦略を策定します。最終的に「サービスの質と人の誠実さです」という結論になることが多いですが、それをきれいなスライドにします。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📉</span>
+        <div class="feature-title">「売上を上げたい」</div>
+        <p class="feature-desc">売上向上のための施策をご提案します。弊社の施策が功を奏した場合は「弊社のおかげ」、奏しなかった場合は「外部環境の影響」とご説明できます。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌀</span>
+        <div class="feature-title">「とにかく何かしたい」</div>
+        <p class="feature-desc">この「何かしたい」という気持ちこそが、最も重要なエネルギーです。弊社はその気持ちを、適切な方向性を持った「何か」に変換するお手伝いをします。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">💭</span>
+        <div class="feature-title">「ビジョンを作りたい」</div>
+        <p class="feature-desc">カッコいいビジョンステートメントを作ります。「世界を変える」「社会に貢献する」「人々の笑顔のために」の3案からお選びいただくか、組み合わせも可能です。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🆘</span>
+        <div class="feature-title">「助けてください（詳細不明）」</div>
+        <p class="feature-desc">緊急対応も承ります。まず「大丈夫です」とお伝えし、その後、何が大丈夫なのかを一緒に探します。</p>
+      </div>
+    </div>
+
+    <div class="section-divider" style="margin-top:60px;">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-label">料金プラン</div>
+      <div class="section-divider-line"></div>
+    </div>
+    <div class="pricing-grid">
+      <div class="plan-card">
+        <span class="plan-name">LIGHT</span>
+        <div class="plan-price">応相談</div>
+        <span class="plan-unit">/ 月（目安）</span>
+        <p class="plan-desc">「ちょっと話を聞いてほしい」という方向けのプランです。聞くことが主なサービスです。</p>
+        <ul class="plan-features">
+          <li>月1回のお打ち合わせ（90分）</li>
+          <li>「なるほど」「おっしゃる通りです」の提供</li>
+          <li>メール対応（3営業日以内に返信）</li>
+          <li>月次レポート（A4・3〜5ページ）</li>
+        </ul>
+        <button class="plan-btn">詳細を問い合わせる</button>
+      </div>
+      <div class="plan-card featured">
+        <span class="plan-name">STANDARD</span>
+        <div class="plan-price">要相談</div>
+        <span class="plan-unit">/ 月（金額は会ってから）</span>
+        <p class="plan-desc">最も選ばれているプランです。なぜ選ばれているかは、選んでいただくとわかります。</p>
+        <ul class="plan-features">
+          <li>月2〜4回のお打ち合わせ</li>
+          <li>専任担当者のアサイン（他案件と兼任）</li>
+          <li>月次レポート（A4・50〜80ページ）</li>
+          <li>緊急時対応（翌営業日）</li>
+          <li>シナジー発掘診断1回</li>
+          <li>「いい感じ」の保証（概念的）</li>
+        </ul>
+        <button class="plan-btn">詳細を問い合わせる</button>
+      </div>
+      <div class="plan-card">
+        <span class="plan-name">PREMIUM</span>
+        <div class="plan-price">非公開</div>
+        <span class="plan-unit">/ 月（NDA締結後にご案内）</span>
+        <p class="plan-desc">すべてを弊社に委ねたい方向けのプランです。すべてとは何かは、プレミアム会員のみ知ることができます。</p>
+        <ul class="plan-features">
+          <li>STANDARD プランの全内容</li>
+          <li>社長直轄チームによる対応</li>
+          <li>月次レポート（ページ数：無制限）</li>
+          <li>24時間対応（電話は弊社都合による）</li>
+          <li>年次表彰式への招待（開催未定）</li>
+        </ul>
+        <button class="plan-btn">詳細を問い合わせる</button>
+      </div>
+    </div>
+
+    <div class="section-divider" style="margin-top:80px;">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-label">よくあるご質問</div>
+      <div class="section-divider-line"></div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">具体的に何をしてくれる会社なのかがよくわかりません。</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">ご指摘はもっともです。弊社も常にその問いと向き合っております。現在、社内プロジェクト「我々は何者か（WG）」が発足しており、2026年度中の答え合わせを目指しております。それまでの間は、とりあえずお気軽にご相談いただければと思います。相談することで、何かが見えてくる場合があります。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">費用の目安を教えてください。</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">ご予算・課題の規模・お客様の熱量・弊社担当者の体調・月の満ち欠けなど、様々な要因によって変動いたします。まずはお気軽にお問い合わせください。「高い」と感じられた場合は、「それだけの価値があります」とご説明いたします。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">成果が出なかった場合の保証はありますか？</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">「成果」の定義を慎重に設計することで、成果が出ない状況を回避することが可能です。弊社はKPI設計の段階から丁寧に伴走し、「これは成果です」と自信を持ってご報告できる状態を作ります。なお、弊社独自の成果定義については、契約書をよくお読みください（第17条〜第24条が特に重要です）。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">競合他社との違いは何ですか？</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">ホニャラルドが他社と最も異なる点は、「ホニャラルドである」という点です。弊社独自の文化・姿勢・何かへの執着が、他では代替できない価値を生みます。具体的な違いについては、競合他社のサービスを弊社では提供していないため、比較が困難です。ご理解のほどよろしくお願いいたします。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">契約期間はどのくらいですか？</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">最低契約期間は「何かが起きるまで」としております。何かが起きるまでの期間は、案件によって異なります。平均的には、お客様が「もういいかな」とおっしゃるタイミングで終了となりますが、そのタイミングには「あと少しで成果が出そう」とご提案することもございます。</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main-wrap -->
+
+<!-- PAGE CTA -->
+<div class="page-cta">
+  <h2>さあ、一緒に<br>何かをはじめましょう。</h2>
+  <p>どのサービスが合っているか迷っている方も、すべてに興味がある方も、特に何も決まっていない方も、ぜひお気軽にご連絡ください。</p>
+  <div class="cta-buttons">
+    <a href="#" class="btn-gold">無料相談を予約する</a>
+    <a href="#" class="btn-outline">サービス資料をDL（準備中）</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-en">Honyaraldo Global Solutions</div>
+      <div class="footer-brand-jp">株式会社ホニャラルド・グローバル・ソリューションズ</div>
+      <p class="footer-desc">世界のどこかで、誰かの何かの役に立つことを、私たちは今日も真剣に目指しています。</p>
+    </div>
+    <div>
+      <div class="footer-col-h">サービス</div>
+      <ul class="footer-links">
+        <li><a href="#svc-01">シナジー強化</a></li>
+        <li><a href="#svc-02">DX推進</a></li>
+        <li><a href="#svc-03">グローバル展開</a></li>
+        <li><a href="#svc-04">イノベーション共創</a></li>
+        <li><a href="#svc-05">サステナビリティ</a></li>
+        <li><a href="#svc-06">なんでもソリューション</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-h">会社情報</div>
+      <ul class="footer-links">
+        <li><a href="index.html#philosophy">私たちについて</a></li>
+        <li><a href="#">経営陣（準備中）</a></li>
+        <li><a href="#">理念（策定中）</a></li>
+        <li><a href="index.html#news">ニュース</a></li>
+        <li><a href="#">アクセス</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-h">サポート</div>
+      <ul class="footer-links">
+        <li><a href="#">お問い合わせ</a></li>
+        <li><a href="#">FAQ（鋭意作成中）</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+        <li><a href="#">利用規約（近日公開）</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 株式会社ホニャラルド・グローバル・ソリューションズ All Rights Reserved.</span>
+    <div class="footer-badges">
+      <span class="badge">ISO ???? 取得予定</span>
+      <span class="badge">東証上場準備中</span>
+      <span class="badge">なんか認定</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* header scroll */
+window.addEventListener('scroll', () => {
+  document.getElementById('header').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* service nav active */
+const sections = document.querySelectorAll('.svc-section');
+const navItems = document.querySelectorAll('.svc-nav-item');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 160) cur = s.id;
+  });
+  navItems.forEach((item, i) => {
+    item.classList.toggle('active', cur === `svc-0${i+1}`);
+  });
+});
+
+/* scroll to */
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) window.scrollTo({ top: el.offsetTop - 140, behavior: 'smooth' });
+}
+
+/* FAQ */
+function toggleFaq(el) {
+  el.closest('.faq-item').classList.toggle('open');
+}
+</script>
+</body>
+</html>
+HTMLEOF
