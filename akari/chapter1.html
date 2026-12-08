@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一章　止まった針｜灯時計店</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head>
+<body data-page="1">
+<header><a href="index.html">灯時計店</a><nav id="nav"></nav></header>
+<main><h1>第一章　止まった針</h1>
+<p>端末に日記が開いた。壁の柱時計は、振り子を止めている。</p>
+<blockquote>四月三日。孫が生まれた。病院の窓が白みはじめた、朝の六時十五分前。<br>あの子の時間が始まった時刻を、わしは一生忘れん。</blockquote>
+<blockquote>九月一日。あの子はまた寝坊した。だから店の時計はどれも、こっそり十分進めてある。</blockquote>
+<p>柱時計の裏には「生まれた瞬間を、この店の時刻で指せ」と彫られている。</p>
+<div class="clock"><i id="hh"></i><i id="mh"></i></div>
+<p id="time" class="center"></p>
+<div class="center"><button data-add="60">短い針を進める</button> <button data-add="5">長い針を進める</button> <button id="setclock">振り子を揺らす</button></div>
+<p id="msg" class="center" role="status"></p><button class="gear" data-teeth="24" data-char="り" hidden>⚙ 歯車を調べる</button>
+</main>
+<footer><a href="hint.html">ヒントの引き出し</a><button id="reset">最初から</button><button id="debug">調整用</button></footer>
+<script src="js/main.js"></script></body></html>
