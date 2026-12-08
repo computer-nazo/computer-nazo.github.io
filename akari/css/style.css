@@ -1,0 +1,28 @@
+
+:root{--bg:#172033;--paper:#e9e4d6;--ink:#25293a;--brass:#c9a45c;--mist:#aeb9cc}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#33405c,var(--bg) 65%) fixed var(--bg);color:var(--paper);font:17px/2 "Shippori Mincho",serif}
+header,main,footer{max-width:40rem;margin:auto;padding:1rem 1.25rem}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid var(--brass)}
+a{color:var(--brass)} nav a{margin-left:.8rem}
+h1{font-size:1.8rem;text-align:center;margin:1.5rem 0 2rem}
+blockquote{margin:1.5rem 0;padding:1.2rem 1.5rem;background:var(--paper);color:var(--ink);border-radius:2px;box-shadow:0 10px 25px #0006}
+.secret{color:transparent;text-align:center;margin:0}.secret::selection{background:var(--brass);color:var(--bg)}
+.small{font-size:.8rem;color:var(--mist)}.center{text-align:center}
+input,button{font:inherit;padding:.3rem .8rem;border:1px solid var(--brass);border-radius:4px}
+input{background:var(--paper);color:var(--ink);min-width:0;width:14rem;max-width:100%}
+button{background:transparent;color:var(--brass);cursor:pointer}
+:focus-visible{outline:3px solid #fff}
+form{margin:2rem 0;text-align:center}label{display:block}
+.gear{display:block;margin:3rem 0 0 auto}.gear[hidden]{display:none}
+.clock{position:relative;width:220px;height:220px;margin:2rem auto;border-radius:50%;border:10px double var(--brass);background:var(--paper)}
+.clock::before{content:"Ⅻ";position:absolute;top:0;width:100%;text-align:center;color:var(--ink)}
+.clock i{position:absolute;left:calc(50% - 3px);bottom:50%;width:6px;background:var(--ink);transform-origin:bottom}
+#hh,.h{height:55px}#mh,.m{height:80px}
+.run .h{animation:spin 720s linear infinite}.run .m{animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#lamp{width:90px;height:90px;margin:auto;border-radius:50%;background:#37394a}
+#lamp.on{background:#ffd98a;box-shadow:0 0 60px 20px #ffb84d99}
+pre{overflow-x:auto}.cert{border:6px double var(--brass);padding:1rem;text-align:center}
+footer{margin-top:4rem;font-size:.75rem;opacity:.6;display:flex;gap:1rem;flex-wrap:wrap}
+footer button{border:0}
