@@ -1,13 +1,16 @@
 <html>
   <meta charset="UTF-8">
   <style>
-    body {background-color: #000000;}
+    body {background-color: white; font-family: Arial;}
+    button {margin: 5px; padding: 10px; cursor: pointer;}
     .centerdiv {text-align: center;}
-    .redbutton {background-color: #ff0000;}
-    .bluebutton {background-color: #0000ff;}
+    .redbutton {background: linear-gradient(yellow, orange); border: 1px solid gray; border-radius: 5px; box-shadow: 5px 5px 15px black;}
+    .redbutton:hover {background: linear-gradient(orange, yellow); box-shadow: 5px 5px 15px orange;}
+    .bluebutton {background: linear-gradient(white, lightblue); border: 1px solid gray; border-radius: 5px; box-shadow: 5px 5px 15px black;}
+    .bluebutton:hover {background: linear-gradient(lightblue, white); box-shadow: 5px 5px 15px lightblue;}
   </style>
   <div class="centerdiv">
-    <font color="#ffffff" face="MS PMincho"><h2>gift<p>by computer-nazo & 110v011</p></h2></font>
+    <font><h2>gift<p>by computer-nazo & 110v011</p></h2></font>
     <button class="redbutton" onclick="location.href='https://computer-nazo.github.io/gift/1.html'">gift1</button>
     <button class="bluebutton" onclick="location.href='https://computer-nazo.github.io/gift/2.html'">gift2</button>
     <button class="redbutton" >gift3</button>
@@ -18,16 +21,8 @@
     <button class="bluebutton" >gift8</button>
     <button class="redbutton" >gift9</button>
     <h2><font color="#ff0000">Gift3 to 9 is not enabled.</font></h2>
-    <a href="home.html">通常謎解きはこちら</a>
-    <a href="akari/index.html">灯時計店の謎解き</a>
+    <button class="bluebutton" onclick="location.href='https://computer-nazo.github.io/home.html'">通常謎解きはこちら</button><br>
+    <button class="redbutton" onclick="location.href='https://computer-nazo.github.io/akari/index.html'">灯時計店の謎解き</button>
     <font color="#ffffff" size="6"><p><span id="display">0</span></p></font>
-    <script>
-    <script>
-    // 5000ミリ秒（5秒）後に実行
-    setTimeout(function() {
-        window.location.href = "https://computer-nazo.github.io/gift/timeout.html";
-    }, 5000);
-</script>
-    </script>
   </div>
 </html>
